@@ -103,21 +103,33 @@ namespace LinQ01
             #endregion
 
             #region Q10 
-            var result =
-             from c in Source.CustomerList
-             from o in c.Orders
-             where o.OrderDate >= new DateTime(1997, 1, 1)
-             select new
-             {
-                 c.CustomerID,
-                 o.OrderDate
-             };
+            //var result =
+            // from c in Source.CustomerList
+            // from o in c.Orders
+            // where o.OrderDate >= new DateTime(1997, 1, 1)
+            // select new
+            // {
+            //     c.CustomerID,
+            //     o.OrderDate
+            // };
+            //foreach (var item in result)
+            //{
+            //    Console.WriteLine(item);
+            //}
+            #endregion
+
+
+
+            #region Q11
+            var result = Source.ProductList.Select((p, index) => new {
+                Position = index + 1,
+                p.ProductName
+            });
             foreach (var item in result)
             {
                 Console.WriteLine(item);
             }
             #endregion 
-
         }
     }
 }
