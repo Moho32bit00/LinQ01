@@ -84,7 +84,6 @@ namespace LinQ01
             //}
             #endregion
 
-
             #region Q8
             //var result = Source.ProductList.OrderBy(x => x.Category).ThenByDescending(x => x.UnitPrice );
             //foreach (var item in result)
@@ -118,18 +117,32 @@ namespace LinQ01
             //}
             #endregion
 
-
-
             #region Q11
-            var result = Source.ProductList.Select((p, index) => new {
-                Position = index + 1,
-                p.ProductName
-            });
+            //var result = Source.ProductList.Select((p, index) => new {
+            //    Position = index + 1,
+            //    p.ProductName
+            //});
+            //foreach (var item in result)
+            //{
+            //    Console.WriteLine(item);
+            //}
+            #endregion
+
+
+            #region Q12
+            string[] arr = { "aPPLE", "AbAcUs", "bRaNcH", "BlUeBeRrY", "ClOvEr", "cHeRry" };
+
+            var result = arr.OrderBy(x => x.Length)
+                .ThenBy(x => x, StringComparer.OrdinalIgnoreCase)
+                .ToArray();
+
             foreach (var item in result)
             {
                 Console.WriteLine(item);
             }
-            #endregion 
+            #endregion
+
+
         }
     }
 }
