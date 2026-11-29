@@ -86,12 +86,24 @@ namespace LinQ01
 
 
             #region Q8
-            var result = Source.ProductList.OrderBy(x => x.Category).ThenByDescending(x => x.UnitPrice );
+            //var result = Source.ProductList.OrderBy(x => x.Category).ThenByDescending(x => x.UnitPrice );
+            //foreach (var item in result)
+            //{
+            //    Console.WriteLine(item);
+            //}
+            #endregion
+
+            #region Q9
+            var result = Source.ProductList.OrderByDescending(x => x.UnitsInStock)
+                                            .Where(x => x.Category == "Beverages");
             foreach (var item in result)
             {
                 Console.WriteLine(item);
             }
-            #endregion 
+            #endregion
+
+
+
         }
     }
 }
