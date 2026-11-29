@@ -94,15 +94,29 @@ namespace LinQ01
             #endregion
 
             #region Q9
-            var result = Source.ProductList.OrderByDescending(x => x.UnitsInStock)
-                                            .Where(x => x.Category == "Beverages");
+            //var result = Source.ProductList.OrderByDescending(x => x.UnitsInStock)
+            //                                .Where(x => x.Category == "Beverages");
+            //foreach (var item in result)
+            //{
+            //    Console.WriteLine(item);
+            //}
+            #endregion
+
+            #region Q10 
+            var result =
+             from c in Source.CustomerList
+             from o in c.Orders
+             where o.OrderDate >= new DateTime(1997, 1, 1)
+             select new
+             {
+                 c.CustomerID,
+                 o.OrderDate
+             };
             foreach (var item in result)
             {
                 Console.WriteLine(item);
             }
-            #endregion
-
-
+            #endregion 
 
         }
     }
