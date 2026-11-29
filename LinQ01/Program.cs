@@ -130,19 +130,30 @@ namespace LinQ01
 
 
             #region Q12
-            string[] arr = { "aPPLE", "AbAcUs", "bRaNcH", "BlUeBeRrY", "ClOvEr", "cHeRry" };
+            //string[] arr = { "aPPLE", "AbAcUs", "bRaNcH", "BlUeBeRrY", "ClOvEr", "cHeRry" };
 
-            var result = arr.OrderBy(x => x.Length)
-                .ThenBy(x => x, StringComparer.OrdinalIgnoreCase)
-                .ToArray();
+            //var result = arr.OrderBy(x => x.Length)
+            //    .ThenBy(x => x, StringComparer.OrdinalIgnoreCase)
+            //    .ToArray();
+
+            //foreach (var item in result)
+            //{
+            //    Console.WriteLine(item);
+            //}
+            #endregion
+
+            #region Q13 
+            string[] digits = { "zero", "one", "two", "three", "four", "five", "six" };
+
+            var result = digits.Where(x => x.Length >= 2 && x[1] == 'i')
+                .Reverse()
+                .ToList();
 
             foreach (var item in result)
             {
                 Console.WriteLine(item);
-            }
+            } 
             #endregion
-
-
         }
     }
 }
