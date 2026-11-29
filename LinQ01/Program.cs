@@ -71,16 +71,25 @@ namespace LinQ01
             #endregion
 
             #region Q7 
-            var ProductsWPosition =Source.ProductList 
-                 .Select ((product, index) => new
-                    {
-                    Index = index,
-                    Name = product.ProductName
-                    });
+            //var ProductsWPosition =Source.ProductList 
+            //     .Select ((product, index) => new
+            //        {
+            //        Index = index,
+            //        Name = product.ProductName
+            //        });
 
-            foreach (var item in ProductsWPosition)
+            //foreach (var item in ProductsWPosition)
+            //{
+            //    Console.WriteLine($"{item.Index}){item.Name}");
+            //}
+            #endregion
+
+
+            #region Q8
+            var result = Source.ProductList.OrderBy(x => x.Category).ThenByDescending(x => x.UnitPrice );
+            foreach (var item in result)
             {
-                Console.WriteLine($"{item.Index}){item.Name}");
+                Console.WriteLine(item);
             }
             #endregion 
         }
